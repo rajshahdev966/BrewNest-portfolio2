@@ -1,25 +1,42 @@
-# BrewNest Café & Workspace
+# Brewnest ☕️ — Premium Café Experience & Workspace Portal
 
-A premium specialty coffee café and creative workspace website showcasing artisan roasts, rooftop vibes, fast WiFi, and acoustic music.
+Brewnest is a mobile-first, high-converting web application designed for artisanal cafés. Built with a focus on high-performance **Vanilla JavaScript** and a **Zero-Overhead Serverless Backend**, it bridges the gap between luxury aesthetic design and practical business utility.
 
-## Project Architecture
+## 🚀 Live Demo
+**[Experience Brewnest Live](https://rajshahdev966.github.io/Brewnest-portfolio2/)**
 
-This project is built using modern, pure HTML, CSS, and JavaScript.
+---
 
-### Core Assets
-- **CSS Architecture**: Modular stylesheets located in the `/css` directory. `variables.css` acts as the single source of truth for design tokens (colors, typography, shadows, spacing, glassmorphism specs). Global resets and utilities are in `global.css`.
-- **JavaScript Modules**: Vanilla JS located in the `/js` directory and root folder. Designed defensively with strict mode, JSDoc, DOM caching, and robust error handling.
-- **Data Integration**: Driven by `brewnest-sheets.js` which interfaces directly with a Google Apps Script Web App to pull live café status, seating capacity metrics, community events, and push workspace reservations to a secure Google Sheet backend.
+## ✨ Key Features
 
-### The Golden Rule
-> **Zero Visual & Functional Changes**
-The focus of the codebase is on structural cleanliness, readability, and performance. All refactoring was performed with absolute precision to ensure the user experience remains byte-for-byte identical to the original design vision.
+* **Cinematic Video Experience:** Immersive hero sections designed for high customer conversion.
+* **Live Café Status System:** Real-time indicator displaying current dynamic store capacity and operating hours.
+* **Workspace Reservation System:** Direct table and remote workspace booking functionality.
+* **Zero-Overhead Serverless Backend:** Form captures bypass heavy server infrastructure and route directly to the owner's private Google Sheet via Google Apps Script.
+* **Premium Glassmorphism UI:** Modern, translucent interface layering optimized for readability.
+* **Interactive Menu & Specialty E-Commerce:** Filterable specialty coffee selections with visual state previews.
 
-## Technical Enhancements
-- **Strict Mode & Defensive JS**: All scripts run in `'use strict';` and feature comprehensive guard clauses to prevent DOM query errors.
-- **Resilient Networking**: The Google Sheets data layer features exponential backoff retry logic (`bnFetchWithRetry`) to gracefully handle temporary network latency or drops.
-- **Render Performance**: CSS Media Queries are grouped at the bottom of files for efficient parsing. DOM queries in JavaScript are aggressively cached at the initialization phase instead of querying on high-frequency events (like scroll/hover).
-- **Self-Documenting Code**: Constant magic numbers were eliminated, files strictly adhere to naming conventions, and JSDoc has been implemented across the board.
+---
 
-## Deployment
-This is a static frontend. Deploy simply by serving the root directory (e.g., via GitHub Pages, Vercel, Netlify, or an Apache/Nginx web server). No build step required.
+## 🛠️ Tech Stack
+
+* **Frontend:** HTML5, CSS3 (CSS Grid/Flexbox), High-Performance Vanilla JavaScript
+* **Backend Data Capture:** Google Apps Script, Google Sheets API
+* **Design System:** Custom Glassmorphic UI, Mobile-First Responsive Grid
+
+---
+
+## 📐 Architecture: The Serverless Data Flow
+
+To eliminate cloud server hosting costs (e.g., AWS/Node.js) while maintaining seamless operations for the café staff, Brewnest utilizes an asynchronous, event-driven capture flow:
+[ Client Browser Form (Vanilla JS) ]
+│
+│ (Async POST Request)
+▼
+[ Google Apps Script Web App ]
+│
+│ (Appends sanitized row)
+▼
+[ Manager's Live Google Sheet ] ──► Automatically triggers staff view
+
+---
